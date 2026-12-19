@@ -208,7 +208,7 @@ a:hover { color: var(--navy-deep); }
 /* ---------- Page body ---------- */
 
 .page-body { padding-top: 2.5rem; padding-bottom: 3.5rem; }
-.page-body.has-aside { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 3rem; align-items: start; }
+.page-body.has-aside { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 3rem; align-items: start; }
 @media (max-width: 900px) { .page-body.has-aside { grid-template-columns: 1fr; } }
 
 .panel {

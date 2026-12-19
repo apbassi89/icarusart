@@ -2,11 +2,6 @@
   url: /
 - title: About
   url: /about-us.html
-  children:
-    - title: About Icarus Art
-      url: /about-us.html
-    - title: Testimonials
-      url: /testimonials.html
 - title: Technique
   url: /technique.html
   children:

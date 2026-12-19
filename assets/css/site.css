@@ -460,7 +460,39 @@ blockquote.ester footer { font-family: var(--font); font-style: normal; font-wei
 .site-footer a:hover { text-decoration: underline; }
 .site-footer p { margin: .5rem 0 0; }
 
-blockquote.testimonial { margin: 0 0 1.75rem; }
-blockquote.testimonial footer { font-weight: 700; color: var(--navy-dark); margin-top: .5rem; }
-blockquote.testimonial footer a { font-weight: 400; }
 
+
+/* ---------- Testimonials wall (Gallery page) ---------- */
+.gallery-item .quote-link { display: inline-block; margin-top: .35rem; font-size: .8rem; font-weight: 700; color: var(--gold-dark); text-decoration: none; }
+.gallery-item .quote-link:hover { text-decoration: underline; }
+
+.testimonials { margin-top: 4rem; padding-top: 3rem; border-top: 3px solid var(--gold); scroll-margin-top: 1rem; }
+.testimonials-head { text-align: center; max-width: 40rem; margin: 0 auto 2.5rem; }
+.testimonials-head .eyebrow { text-transform: uppercase; letter-spacing: .14em; color: var(--gold-dark); font-weight: 700; font-size: .8rem; margin: 0 0 .25rem; }
+.prose .testimonials-head h2 { border: 0; padding: 0; margin: 0 0 .6rem; font-size: 2rem; }
+.testimonials-head p:last-child { color: var(--muted); }
+
+.quote-wall { columns: 3 17rem; column-gap: 1.5rem; }
+.quote-card {
+  display: inline-block; width: 100%;
+  break-inside: avoid; margin: 0 0 1.5rem;
+  background: var(--cream); border: 1px solid var(--cream-border); border-radius: var(--radius);
+  padding: 1.25rem 1.5rem 1.25rem; overflow: hidden;
+  scroll-margin-top: 1.5rem;
+}
+.quote-card:nth-child(3n+2):not(.has-art) { background: var(--white); border-color: var(--line); }
+.quote-card:target { outline: 3px solid var(--gold); outline-offset: 2px; }
+.quote-card blockquote { margin: 0; padding: 0; border: 0; font-size: .97rem; line-height: 1.65; color: var(--text); }
+.quote-card blockquote::before { content: "\201C"; display: block; height: 1.75rem; font-family: var(--serif); font-size: 3.75rem; line-height: 1; color: var(--gold); }
+.quote-card .quote-text p:last-child { margin-bottom: 0; }
+.quote-by { margin: 1rem 0 0 !important; padding-top: .75rem; border-top: 1px solid var(--cream-border); font-size: .9rem; color: var(--muted); }
+.quote-by strong { color: var(--navy-dark); }
+
+.quote-card.has-art { background: var(--white); border-color: var(--line); padding-top: 0; }
+.quote-art { position: relative; display: block; width: calc(100% + 3rem); margin: 0 -1.5rem 1rem; padding: 0; border: 0; background: var(--navy-deep); cursor: zoom-in; }
+.prose .quote-art img { display: block; width: 100%; height: 230px; object-fit: cover; border-radius: 0; transition: opacity .2s; }
+.quote-art:hover img, .quote-art:focus-visible img { opacity: .85; }
+.quote-art-title { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem 1.25rem .7rem; text-align: left; color: var(--white); font-weight: 700; font-size: .95rem; background: linear-gradient(transparent, rgba(15, 37, 87, .9)); }
+
+.quote-card.clamped .quote-text { max-height: 12.5em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.quote-more { display: inline-block; margin-top: .5rem; padding: 0; border: 0; background: none; font: inherit; font-size: .9rem; font-weight: 700; color: var(--navy); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

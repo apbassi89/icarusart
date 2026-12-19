@@ -8,7 +8,7 @@ description: Artwork created by artists around the world using the Icarus Drawin
 <ul class="gallery-grid">
   {%- for piece in site.data.gallery %}
   <li>
-    <div class="gallery-item">
+    <div class="gallery-item" data-slug="{{ piece.slug }}">
       <button type="button" data-full="{{ '/assets/gallery/large/' | append: piece.slug | append: '.jpg' | relative_url }}" aria-label="Enlarge {{ piece.title | escape }} by {{ piece.artist | escape }}">
         <img src="{{ '/assets/gallery/thumb/' | append: piece.slug | append: '.jpg' | relative_url }}"
              width="{{ piece.thumb_width }}" height="{{ piece.thumb_height }}"
@@ -17,6 +17,10 @@ description: Artwork created by artists around the world using the Icarus Drawin
       <div class="caption">
         <span class="title">{{ piece.title }}</span>
         <span class="artist">{{ piece.artist }}</span>
+        {%- assign quote = site.data.testimonials | where: "piece", piece.slug | first %}
+        {%- if quote %}
+        <a class="quote-link" href="#t-{{ quote.name | slugify }}">Read {{ quote.name | split: " " | first }}’s testimonial ↓</a>
+        {%- endif %}
         {%- if piece.website %}
         <a class="site" href="{{ piece.website }}" target="_blank" rel="noopener">Artist website ↗</a>
         {%- endif %}
@@ -25,6 +29,31 @@ description: Artwork created by artists around the world using the Icarus Drawin
   </li>
   {%- endfor %}
 </ul>
+
+<section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+  <div class="testimonials-head">
+    <p class="eyebrow">Testimonials</p>
+    <h2 id="testimonials-title">In the artists’ own words</h2>
+    <p>Over the years, artists wrote to Ester and Mario about their experience with the Icarus boards. Here is some of what they said.</p>
+  </div>
+  <div class="quote-wall">
+    {%- for t in site.data.testimonials %}
+    <article class="quote-card{% if t.piece %} has-art{% endif %}{% if t.long %} is-long{% endif %}" id="t-{{ t.name | slugify }}">
+      {%- if t.piece %}
+      {%- assign art = site.data.gallery | where: "slug", t.piece | first %}
+      <button type="button" class="quote-art" data-piece="{{ t.piece }}" aria-label="Enlarge {{ art.title | escape }} by {{ art.artist | escape }}">
+        <img src="{{ '/assets/gallery/thumb/' | append: t.piece | append: '.jpg' | relative_url }}" alt="" loading="lazy" decoding="async">
+        <span class="quote-art-title">{{ art.title }}</span>
+      </button>
+      {%- endif %}
+      <blockquote>
+        <div class="quote-text">{{ t.text }}</div>
+      </blockquote>
+      <p class="quote-by"><strong>{{ t.name }}</strong>{% if t.place %}, {{ t.place }}{% endif %}{% if t.website %}<br><a href="{{ t.website }}" target="_blank" rel="noopener">{{ t.website_label }} ↗</a>{% endif %}</p>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
 
 <dialog class="lightbox" aria-label="Enlarged artwork">
   <button type="button" class="lb-btn lb-close" aria-label="Close">✕</button>

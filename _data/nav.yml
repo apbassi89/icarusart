@@ -3,14 +3,14 @@
 - title: Our Story
   url: /our-story.html
 - title: The Boards
-  url: /boards.html
+  url: /the-boards.html
 - title: Technique
   url: /technique.html
   children:
     - title: Introduction
       url: /technique.html
     - title: Getting Started
-      url: /overview.html
+      url: /getting-started.html
     - title: Media Applications
       url: /media-applications.html
 - title: Made with Icarus

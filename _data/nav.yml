@@ -1,6 +1,6 @@
 - title: Home
   url: /
-- title: About
+- title: Our Story
   url: /about-us.html
 - title: The Boards
   url: /boards.html
@@ -9,7 +9,7 @@
   children:
     - title: Introduction
       url: /technique.html
-    - title: Working with the Boards
+    - title: Getting Started
       url: /overview.html
     - title: Media Applications
       url: /media-applications.html

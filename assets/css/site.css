@@ -497,3 +497,8 @@ blockquote.ester footer { font-family: var(--font); font-style: normal; font-wei
 .footer-legal a { color: var(--navy-deep); }
 .site-footer a:hover { text-decoration: underline; }
 .site-footer p { margin: .5rem 0 0; }
+
+/* ---------- Technique: resources ---------- */
+.resource-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .5rem 2rem; }
+.prose .resource-groups h3 { margin: .5rem 0 .5rem; font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gold-dark); }
+.prose .resource-groups ul { padding-left: 1.1rem; font-size: .95rem; }

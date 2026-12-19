@@ -20,7 +20,7 @@
   }
 
   // Long testimonials start folded, with a "Read more" toggle
-  Array.prototype.forEach.call(document.querySelectorAll(".quote-card.is-long"), function (card) {
+  Array.prototype.forEach.call(document.querySelectorAll(".is-long"), function (card) {
     var more = document.createElement("button");
     more.type = "button";
     more.className = "quote-more";
@@ -36,7 +36,7 @@
   });
 
   // Gallery lightbox
-  var grid = document.querySelector(".gallery-grid");
+  var grid = document.querySelector(".wall");
   var dialog = document.querySelector(".lightbox");
   if (!grid || !dialog || typeof dialog.showModal !== "function") return;
 
@@ -73,17 +73,6 @@
 
   items.forEach(function (item, i) {
     item.querySelector("button").addEventListener("click", function () {
-      show(i);
-      dialog.showModal();
-    });
-  });
-
-  // Artwork shown on a testimonial card opens that piece in the lightbox
-  Array.prototype.forEach.call(document.querySelectorAll(".quote-art[data-piece]"), function (btn) {
-    btn.addEventListener("click", function () {
-      var slug = btn.getAttribute("data-piece");
-      var i = items.findIndex(function (item) { return item.getAttribute("data-slug") === slug; });
-      if (i < 0) return;
       show(i);
       dialog.showModal();
     });

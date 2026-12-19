@@ -395,30 +395,66 @@ blockquote.ester footer { font-family: var(--font); font-style: normal; font-wei
 
 /* ---------- Gallery ---------- */
 
-.gallery-grid {
-  list-style: none; margin: 0; padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
-  gap: 1.5rem;
-}
-.gallery-grid li { margin: 0; }
+/* ---------- Made with Icarus: artwork and testimonials wall ---------- */
+.tribute-intro { text-align: center; max-width: 46rem; margin: 0 auto 2.5rem; }
+.tribute-intro .lead { font-size: 1.2rem; line-height: 1.6; }
+.tribute-stats { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 2.5rem; padding: 1.25rem 0; margin: 1.5rem 0 1rem !important; border-top: 1px solid var(--cream-border); border-bottom: 1px solid var(--cream-border); }
+.tribute-stats li { margin: 0; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; font-weight: 700; }
+.tribute-stats strong { display: block; font-size: 2rem; letter-spacing: 0; line-height: 1.1; color: var(--navy-dark); font-family: var(--serif); }
+.tribute-hint { color: var(--muted); font-size: .9rem; margin: 0 !important; }
+
+.prose .wall { list-style: none; padding: 0; margin: 0; columns: 4 14rem; column-gap: 1.25rem; }
+.prose .wall > li { margin: 0 0 1.25rem; break-inside: avoid; page-break-inside: avoid; }
+
 .gallery-item {
-  display: flex; flex-direction: column; height: 100%;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
+  margin: 0; display: block;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; scroll-margin-top: 1.5rem;
   transition: box-shadow .15s, transform .15s;
 }
-.gallery-item:hover { box-shadow: 0 6px 18px rgba(0,0,0,.12); transform: translateY(-2px); }
-.gallery-item button {
-  display: block; padding: 0; border: 0; background: #f4f4f4; cursor: zoom-in;
-}
-.gallery-item img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; padding: .5rem; }
-.gallery-item .caption { padding: .75rem .9rem .9rem; font-size: .9rem; line-height: 1.35; }
+.gallery-item:hover { box-shadow: 0 8px 22px rgba(15, 37, 87, .14); transform: translateY(-2px); }
+.gallery-item:target { outline: 3px solid var(--gold); outline-offset: 2px; }
+.gallery-item > button { display: block; width: 100%; padding: 0; border: 0; background: #f4f4f4; cursor: zoom-in; }
+.prose .gallery-item img { display: block; width: 100%; height: auto; border-radius: 0; }
+.prose .gallery-item .caption { text-align: left; margin: 0; padding: .7rem .9rem .85rem; font-size: .88rem; line-height: 1.35; color: var(--text); }
 .gallery-item .title { display: block; font-weight: 700; color: var(--navy-dark); }
-.gallery-item .artist { display: block; color: var(--muted); margin-top: .2rem; }
-.gallery-item .site { display: inline-block; margin-top: .35rem; font-size: .85rem; }
+.gallery-item .artist { display: block; color: var(--muted); margin-top: .15rem; }
+.gallery-item .site { display: inline-block; margin-top: .3rem; font-size: .82rem; }
+
+/* Artwork with the artist's own words */
+.gallery-item.has-quote { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.gallery-item.has-quote .caption { padding-bottom: .4rem; }
+.art-quote { margin: 0; padding: 0 .9rem 1rem; border: 0; font-size: .92rem; line-height: 1.6; color: var(--text); }
+.art-quote::before { content: "\201C"; display: block; height: 1.6rem; font-family: var(--serif); font-size: 3.25rem; line-height: 1; color: var(--gold); }
+
+/* Testimonial cards */
+.quote-card { border-radius: var(--radius); padding: 1.25rem 1.4rem 1.2rem; background: var(--cream); border: 1px solid var(--cream-border); }
+.quote-card blockquote { margin: 0; padding: 0; border: 0; font-size: .97rem; line-height: 1.65; color: inherit; }
+.quote-card blockquote::before { content: "\201C"; display: block; height: 1.75rem; font-family: var(--serif); font-size: 3.75rem; line-height: 1; color: var(--gold); }
+.quote-text p:last-child { margin-bottom: 0 !important; }
+.quote-by { margin: 1rem 0 0 !important; padding-top: .7rem; border-top: 1px solid var(--cream-border); font-size: .88rem; color: var(--muted); }
+.quote-by strong { color: var(--navy-dark); }
+.quote-card.tone-1 { background: var(--navy-deep); border-color: var(--navy-deep); color: #e8ecf6; }
+.quote-card.tone-1 .quote-by { border-color: rgba(255,255,255,.2); color: #b9c4e0; }
+.quote-card.tone-1 .quote-by strong { color: var(--gold); }
+.quote-card.tone-1 a, .quote-card.tone-1 .quote-more { color: #fff; }
+.quote-card.tone-2 { background: var(--white); border-color: var(--line); }
+.quote-card.is-short blockquote { font-family: var(--serif); font-size: 1.35rem; line-height: 1.4; font-style: italic; }
+
+/* Long quotes start folded (only when JavaScript can unfold them) */
+.clamped .quote-text { max-height: 11.5em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.quote-more { display: inline-block; margin-top: .45rem; padding: 0; border: 0; background: none; font: inherit; font-size: .88rem; font-weight: 700; color: var(--navy); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+.tribute-thanks { text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--navy-dark); max-width: 36rem; margin: 3rem auto 0 !important; padding-top: 2rem; border-top: 3px solid var(--gold); }
+
+@media (max-width: 600px) {
+  .prose .wall { columns: 2; column-gap: .75rem; }
+  .prose .wall > li { margin-bottom: .75rem; }
+  .prose .wall > li.wall-quote, .prose .wall > li.wall-story { column-span: all; }
+  .prose .gallery-item .caption { padding: .5rem .6rem .6rem; font-size: .8rem; }
+  .tribute-stats { gap: .75rem 1.5rem; }
+  .tribute-stats strong { font-size: 1.6rem; }
+}
 
 .lightbox {
   border: 0; padding: 0; background: transparent;
@@ -459,40 +495,3 @@ blockquote.ester footer { font-family: var(--font); font-style: normal; font-wei
 .footer-legal a { color: var(--navy-deep); }
 .site-footer a:hover { text-decoration: underline; }
 .site-footer p { margin: .5rem 0 0; }
-
-
-
-/* ---------- Testimonials wall (Gallery page) ---------- */
-.gallery-item .quote-link { display: inline-block; margin-top: .35rem; font-size: .8rem; font-weight: 700; color: var(--gold-dark); text-decoration: none; }
-.gallery-item .quote-link:hover { text-decoration: underline; }
-
-.testimonials { margin-top: 4rem; padding-top: 3rem; border-top: 3px solid var(--gold); scroll-margin-top: 1rem; }
-.testimonials-head { text-align: center; max-width: 40rem; margin: 0 auto 2.5rem; }
-.testimonials-head .eyebrow { text-transform: uppercase; letter-spacing: .14em; color: var(--gold-dark); font-weight: 700; font-size: .8rem; margin: 0 0 .25rem; }
-.prose .testimonials-head h2 { border: 0; padding: 0; margin: 0 0 .6rem; font-size: 2rem; }
-.testimonials-head p:last-child { color: var(--muted); }
-
-.quote-wall { columns: 3 17rem; column-gap: 1.5rem; }
-.quote-card {
-  display: inline-block; width: 100%;
-  break-inside: avoid; margin: 0 0 1.5rem;
-  background: var(--cream); border: 1px solid var(--cream-border); border-radius: var(--radius);
-  padding: 1.25rem 1.5rem 1.25rem; overflow: hidden;
-  scroll-margin-top: 1.5rem;
-}
-.quote-card:nth-child(3n+2):not(.has-art) { background: var(--white); border-color: var(--line); }
-.quote-card:target { outline: 3px solid var(--gold); outline-offset: 2px; }
-.quote-card blockquote { margin: 0; padding: 0; border: 0; font-size: .97rem; line-height: 1.65; color: var(--text); }
-.quote-card blockquote::before { content: "\201C"; display: block; height: 1.75rem; font-family: var(--serif); font-size: 3.75rem; line-height: 1; color: var(--gold); }
-.quote-card .quote-text p:last-child { margin-bottom: 0; }
-.quote-by { margin: 1rem 0 0 !important; padding-top: .75rem; border-top: 1px solid var(--cream-border); font-size: .9rem; color: var(--muted); }
-.quote-by strong { color: var(--navy-dark); }
-
-.quote-card.has-art { background: var(--white); border-color: var(--line); padding-top: 0; }
-.quote-art { position: relative; display: block; width: calc(100% + 3rem); margin: 0 -1.5rem 1rem; padding: 0; border: 0; background: var(--navy-deep); cursor: zoom-in; }
-.prose .quote-art img { display: block; width: 100%; height: 230px; object-fit: cover; border-radius: 0; transition: opacity .2s; }
-.quote-art:hover img, .quote-art:focus-visible img { opacity: .85; }
-.quote-art-title { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem 1.25rem .7rem; text-align: left; color: var(--white); font-weight: 700; font-size: .95rem; background: linear-gradient(transparent, rgba(15, 37, 87, .9)); }
-
-.quote-card.clamped .quote-text { max-height: 12.5em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
-.quote-more { display: inline-block; margin-top: .5rem; padding: 0; border: 0; background: none; font: inherit; font-size: .9rem; font-weight: 700; color: var(--navy); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

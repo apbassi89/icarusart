@@ -1,0 +1,75 @@
+---
+title: Made with Icarus
+description: Artwork made by artists around the world on the Icarus Drawing Board and Painting Board, and what they said about working with it.
+redirect_from:
+  - /gallery.html
+# Standalone testimonials appear after these artworks (fixed, so the layout is stable)
+quote_slots: [3, 10, 16, 22, 30, 34, 41, 49, 55, 62, 69, 74, 81, 85, 90, 98, 104]
+---
+{%- assign standalone = site.data.testimonials | where_exp: "t", "t.piece == nil" -%}
+{%- assign artists = site.data.gallery | map: "artist" | uniq -%}
+<div class="tribute-intro">
+  <p class="lead">For fifteen years, artists around the world drew and painted on the Icarus boards. This is their work, and in their own words, what the boards meant to them.</p>
+  <ul class="tribute-stats">
+    <li><strong>{{ site.data.gallery.size }}</strong> works</li>
+    <li><strong>{{ artists.size }}</strong> artists</li>
+    <li><strong>{{ site.data.testimonials.size }}</strong> stories</li>
+    <li><strong>20+</strong> countries</li>
+  </ul>
+  <p class="tribute-hint">Select any artwork to enlarge it.</p>
+</div>
+
+<ul class="wall">
+  {%- assign q = 0 %}
+  {%- for piece in site.data.gallery %}
+  {%- assign quote = site.data.testimonials | where: "piece", piece.slug | first %}
+  <li class="wall-item{% if quote %} wall-story{% endif %}">
+    <figure class="gallery-item{% if quote %} has-quote{% if quote.long %} is-long{% endif %}{% endif %}" id="art-{{ piece.slug }}" data-slug="{{ piece.slug }}">
+      <button type="button" data-full="{{ '/assets/gallery/large/' | append: piece.slug | append: '.jpg' | relative_url }}" aria-label="Enlarge {{ piece.title | escape }} by {{ piece.artist | escape }}">
+        <img src="{{ '/assets/gallery/thumb/' | append: piece.slug | append: '.jpg' | relative_url }}"
+             width="{{ piece.thumb_width }}" height="{{ piece.thumb_height }}"
+             alt="{{ piece.title | escape }} by {{ piece.artist | escape }}" loading="lazy" decoding="async">
+      </button>
+      <figcaption class="caption">
+        <span class="title">{{ piece.title }}</span>
+        <span class="artist">{{ piece.artist }}{% if quote.place %}, {{ quote.place }}{% endif %}</span>
+        {%- if piece.website %}
+        <a class="site" href="{{ piece.website }}" target="_blank" rel="noopener">Artist website ↗</a>
+        {%- endif %}
+      </figcaption>
+      {%- if quote %}
+      <blockquote class="art-quote">
+        <div class="quote-text">{{ quote.text }}</div>
+      </blockquote>
+      {%- endif %}
+    </figure>
+  </li>
+  {%- if page.quote_slots contains forloop.index %}
+  {%- assign t = standalone[q] %}
+  {%- assign tone = q | modulo: 3 %}
+  {%- assign q = q | plus: 1 %}
+  {%- if t %}
+  <li class="wall-item wall-quote">
+    <article class="quote-card tone-{{ tone }}{% if t.long %} is-long{% endif %}{% if t.short %} is-short{% endif %}">
+      <blockquote>
+        <div class="quote-text">{{ t.text }}</div>
+      </blockquote>
+      <p class="quote-by"><strong>{{ t.name }}</strong>{% if t.place %}, {{ t.place }}{% endif %}{% if t.website %}<br><a href="{{ t.website }}" target="_blank" rel="noopener">{{ t.website_label }} ↗</a>{% endif %}</p>
+    </article>
+  </li>
+  {%- endif %}
+  {%- endif %}
+  {%- endfor %}
+</ul>
+
+<p class="tribute-thanks">To every artist who made the Icarus boards part of their work, and shared it with us: thank you.</p>
+
+<dialog class="lightbox" aria-label="Enlarged artwork">
+  <button type="button" class="lb-btn lb-close" aria-label="Close">✕</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous">‹</button>
+  <figure>
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-next" aria-label="Next">›</button>
+</dialog>

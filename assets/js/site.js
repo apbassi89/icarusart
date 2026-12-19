@@ -1,6 +1,10 @@
 // Icarus Art — small progressive enhancements, no dependencies.
 
 (function () {
+  // Keep the footer copyright year current between site builds
+  var year = document.querySelector(".current-year");
+  if (year) year.textContent = new Date().getFullYear();
+
   // Mobile navigation toggle
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");

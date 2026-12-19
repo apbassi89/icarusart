@@ -133,6 +133,13 @@ a:hover { color: var(--navy-deep); }
 
 .nav-toggle { display: none; }
 
+/* Between the phone menu and full desktop width, tighten the menu so it stays on one line */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .site-nav > ul { flex-wrap: nowrap; gap: 0; }
+  .site-nav a { padding: .4rem .42rem; font-size: .76rem; letter-spacing: .03em; }
+  .site-nav .nav-contact a { margin-left: .25rem; }
+}
+
 @media (max-width: 900px) {
   .header-inner { min-height: 72px; flex-wrap: wrap; }
   .logo { margin-bottom: -18px; padding: 3px 10px 1px; }

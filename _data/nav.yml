@@ -2,6 +2,8 @@
   url: /
 - title: About
   url: /about-us.html
+- title: The Boards
+  url: /boards.html
 - title: Technique
   url: /technique.html
   children:
@@ -11,12 +13,10 @@
       url: /overview.html
     - title: Media Applications
       url: /media-applications.html
-- title: The Boards
-  url: /boards.html
-- title: FAQ
-  url: /faq.html
 - title: Made with Icarus
   url: /made-with-icarus.html
+- title: FAQ
+  url: /faq.html
 - title: Videos
   url: https://www.youtube.com/user/icarusart
   external: true

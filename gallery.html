@@ -1,0 +1,37 @@
+---
+title: Gallery
+heading: Gallery
+description: Artwork created by artists around the world using the Icarus Drawing Board and Painting Board.
+---
+<p class="lead">Artwork created by artists around the world using the Icarus boards. Select an image to enlarge it.</p>
+
+<ul class="gallery-grid">
+  {%- for piece in site.data.gallery %}
+  <li>
+    <div class="gallery-item">
+      <button type="button" data-full="{{ '/assets/gallery/large/' | append: piece.slug | append: '.jpg' | relative_url }}" aria-label="Enlarge {{ piece.title | escape }} by {{ piece.artist | escape }}">
+        <img src="{{ '/assets/gallery/thumb/' | append: piece.slug | append: '.jpg' | relative_url }}"
+             width="{{ piece.thumb_width }}" height="{{ piece.thumb_height }}"
+             alt="{{ piece.title | escape }} by {{ piece.artist | escape }}" loading="lazy" decoding="async">
+      </button>
+      <div class="caption">
+        <span class="title">{{ piece.title }}</span>
+        <span class="artist">{{ piece.artist }}</span>
+        {%- if piece.website %}
+        <a class="site" href="{{ piece.website }}" target="_blank" rel="noopener">Artist website ↗</a>
+        {%- endif %}
+      </div>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>
+
+<dialog class="lightbox" aria-label="Enlarged artwork">
+  <button type="button" class="lb-btn lb-close" aria-label="Close">✕</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous">‹</button>
+  <figure>
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-next" aria-label="Next">›</button>
+</dialog>

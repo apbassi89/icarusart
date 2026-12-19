@@ -1,0 +1,17 @@
+---
+title: Page not found
+heading: Page not found
+permalink: /404.html
+sitemap: false
+---
+<script>
+  // Old links pointed at .php pages; send them to the matching .html page.
+  (function () {
+    var path = location.pathname;
+    if (/\.php$/i.test(path)) {
+      location.replace(path.replace(/\.php$/i, ".html") + location.search + location.hash);
+    }
+  })();
+</script>
+<p>Sorry, that page doesn't exist. Some pages from the old Icarus Art website have been moved or retired.</p>
+<p><a class="button" href="{{ '/' | relative_url }}">Go to the home page</a></p>

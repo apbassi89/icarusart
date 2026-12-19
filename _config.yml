@@ -1,0 +1,23 @@
+title: Icarus Art
+tagline: Icarus Drawing Board and Painting Board
+description: >-
+  The Icarus Drawing Board and Painting Board by artist and inventor Ester Roi:
+  a heat-based technique for colored pencils, artist crayons and oil pastels.
+url: "https://icarusart.net"
+baseurl: ""
+lang: en
+
+plugins:
+  - jekyll-redirect-from
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<div class="page-band">
+  <div class="container">
+    {%- if page.section %}<p class="page-band-section">{{ page.section }}</p>{% endif %}
+    <h1>{{ page.heading | default: page.title }}</h1>
+  </div>
+</div>
+{%- if page.subnav %}
+<nav class="subnav" aria-label="{{ page.section | default: page.title }} sections">
+  <div class="container">
+    <ul>
+      {%- for s in page.subnav %}
+      <li><a href="{{ s.url | relative_url }}"{% if page.url == s.url %} aria-current="page"{% endif %}>{{ s.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</nav>
+{%- endif %}
+<div class="container page-body{% if page.aside %} has-aside{% endif %}">
+  <article class="prose">
+    {{ content }}
+  </article>
+  {%- if page.aside %}
+  <aside class="aside panel">
+    {% include {{ page.aside }} %}
+  </aside>
+  {%- endif %}
+</div>

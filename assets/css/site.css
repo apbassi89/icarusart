@@ -406,7 +406,7 @@ blockquote.ester footer { font-family: var(--font); font-style: normal; font-wei
 .prose .wall { list-style: none; padding: 0; margin: 0; columns: 4 14rem; column-gap: 1.25rem; }
 .prose .wall > li { margin: 0 0 1.25rem; break-inside: avoid; page-break-inside: avoid; }
 
-.gallery-item {
+.prose .gallery-item, .gallery-item {
   margin: 0; display: block;
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden; scroll-margin-top: 1.5rem;

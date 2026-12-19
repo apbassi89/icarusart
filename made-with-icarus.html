@@ -9,7 +9,7 @@ quote_slots: [3, 10, 16, 22, 30, 34, 41, 49, 55, 62, 69, 74, 81, 85, 90, 98, 104
 {%- assign standalone = site.data.testimonials | where_exp: "t", "t.piece == nil" -%}
 {%- assign artists = site.data.gallery | map: "artist" | uniq -%}
 <div class="tribute-intro">
-  <p class="lead">For fifteen years, artists around the world drew and painted on the Icarus boards. This is their work, and in their own words, what the boards meant to them.</p>
+  <p class="lead">For almost two decades, artists around the world have drawn and painted on their Icarus boards. This is some of their work, and in their own words, what the boards meant to them.</p>
   <ul class="tribute-stats">
     <li><strong>{{ site.data.gallery.size }}</strong> works</li>
     <li><strong>{{ artists.size }}</strong> artists</li>

@@ -376,7 +376,7 @@ a:hover { color: var(--navy-deep); }
 .home-gallery h2 { color: var(--navy-dark); font-weight: 400; font-size: 1.6rem; margin: 0 0 1rem; text-align: center; }
 .home-gallery .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; list-style: none; margin: 0 0 1rem; padding: 0; }
 .home-gallery .thumbs img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; border: 2px solid var(--white); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
-.home-gallery .more { text-align: right; margin: 0 0 1.5rem; }
+.home-gallery .more { text-align: center; margin: 0 0 1.5rem; }
 .home-gallery .more a { font-weight: 700; }
 
 blockquote.ester {
@@ -389,10 +389,13 @@ blockquote.ester {
   font-size: 1.1rem;
   color: var(--navy-dark);
   line-height: 1.5;
+  text-align: center;
 }
-blockquote.ester p { margin: 0 0 .5rem; }
+blockquote.ester p { margin: 0 0 .6rem; }
 blockquote.ester p::before { content: "“"; color: var(--gold); font-size: 2.4rem; line-height: 0; vertical-align: -.45em; margin-right: .15em; }
-blockquote.ester footer { font-family: var(--font); font-style: normal; font-weight: 400; font-size: .9rem; color: var(--muted); text-align: right; }
+blockquote.ester footer { font-family: var(--font); font-style: normal; font-weight: 400; font-size: .9rem; color: var(--muted); }
+blockquote.ester footer::before { content: "— "; }
+.home-gallery .cta { text-align: center; margin: 1.75rem 0 0; }
 
 .award { display: flex; gap: 1rem; align-items: center; margin-top: 1.5rem; }
 .award img { width: 64px; flex: none; }
